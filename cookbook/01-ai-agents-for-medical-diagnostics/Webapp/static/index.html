@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedOrbis — Medical Report Review &amp; Specialist Synthesis</title>
+    <meta name="description" content="Understand medical reports through specialist perspectives and a clear, consolidated summary.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="tooltip" class="tooltip" role="tooltip"></div>
+
+    <!-- Top Navigation (All Items Preserved) -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#landing" class="brand-link" aria-label="MedOrbis Home">
+                <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect width="32" height="32" rx="6" fill="#02021E"/>
+                    <circle cx="16" cy="16" r="8.5" stroke="#FFFFFF" stroke-width="1.6"/>
+                    <circle cx="16" cy="16" r="3" fill="#1964D1"/>
+                </svg>
+                <span class="brand-wordmark">
+                    <span class="brand-med">Med</span><span class="brand-orbis">Orbis</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" id="primary-nav" aria-label="Primary Navigation">
+                <a href="#landing" class="nav-link is-active" data-nav="landing">Overview</a>
+                <a href="#dashboard" class="nav-link" data-nav="dashboard">Dashboard</a>
+                <a href="#upload" class="nav-link" data-nav="upload">Upload</a>
+                <a href="#analysis" class="nav-link" data-nav="analysis">Live Trace</a>
+                <a href="#report" class="nav-link" data-nav="report">Report</a>
+                <a href="#chat" class="nav-link" data-nav="chat">Chat</a>
+                <a href="#history" class="nav-link" data-nav="history">History</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" id="theme-toggle-btn" class="btn btn-ghost btn-sm" aria-label="Toggle color theme">Dark mode</button>
+                <span id="header-user-pill" class="user-pill hidden" title="Signed in account">
+                    <span id="header-user-email"></span>
+                </span>
+                <a href="#auth" id="header-auth-btn" class="btn btn-primary btn-sm">Sign in</a>
+                <button type="button" id="header-logout-btn" class="btn btn-ghost btn-sm hidden">Sign out</button>
+                <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+
+        <!-- ==============================================================
+             VIEW 1: LANDING (#landing)
+             ============================================================== -->
+        <section id="view-landing" class="view is-active" data-view="landing">
+            <div class="hero-band">
+                <div class="container">
+                    <div class="hero-grid">
+                        <div class="hero-copy">
+                            <h1 class="hero-headline">
+                                Better clarity for complex medical reports.
+                            </h1>
+                            <p class="hero-subtitle">
+                                Understand medical reports through specialist perspectives and a clear, consolidated summary.
+                            </p>
+                            <div class="hero-cta-row">
+                                <a href="#upload" id="landing-start-cta" class="btn btn-primary">Analyze a Report</a>
+                                <a href="#auth" id="landing-auth-cta" class="btn btn-on-dark-outline">Sign in or Register</a>
+                            </div>
+                        </div>
+
+                        <div class="hero-image-frame">
+                            <video src="assets/videos/hero-page-video.mp4" autoplay muted loop playsinline aria-label="Clinical overview video"></video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="landing-section">
+                <div class="container">
+                    <div class="section-header-block" data-reveal>
+                        <span class="section-kicker">Specialist Review</span>
+                        <h2 class="section-title">Four clinical perspectives on every document</h2>
+                        <p>Each uploaded medical note is examined in parallel from cardiovascular, behavioral, respiratory, and neurological viewpoints before being unified into a single summary.</p>
+                    </div>
+
+                    <div class="specialists-grid">
+                        <article class="specialist-card" data-reveal>
+                            <div class="specialist-photo-wrap">
+                                <img src="assets/images/specialist-cardio.jpg" alt="Cardiology clinician holding heart illustration">
+                            </div>
+                            <div class="specialist-card-body">
+                                <h3>Cardiologist</h3>
+                                <p>Examines vitals, lipid panels, blood pressure trends, ECG cues, and cardiovascular medication context.</p>
+                            </div>
+                        </article>
+
+                        <article class="specialist-card" data-reveal>
+                            <div class="specialist-photo-wrap">
+                                <img src="assets/images/specialist-psych.png" alt="Psychology cognitive clarity illustration">
+                            </div>
+                            <div class="specialist-card-body">
+                                <h3>Psychologist</h3>
+                                <p>Surfaces stress, sleep, mood, somatic burden, and behavioral factors documented alongside physical findings.</p>
+                            </div>
+                        </article>
+
+                        <article class="specialist-card" data-reveal>
+                            <div class="specialist-photo-wrap">
+                                <img src="assets/images/specialist-pulmo.jpg" alt="Pulmonologist reviewing chest radiograph with patient">
+                            </div>
+                            <div class="specialist-card-body">
+                                <h3>Pulmonologist</h3>
+                                <p>Evaluates spirometry ratios, oxygen saturation, dyspnea patterns, and airway or thoracic imaging notes.</p>
+                            </div>
+                        </article>
+
+                        <article class="specialist-card" data-reveal>
+                            <div class="specialist-photo-wrap">
+                                <img src="assets/images/specialist-neuro.jpg" alt="Neurologist examining brain MRI scan on diagnostic monitor">
+                            </div>
+                            <div class="specialist-card-body">
+                                <h3>Neurologist</h3>
+                                <p>Assesses headache, neuropathy, dizziness, cognition, and neurovascular indicators across the clinical narrative.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <div class="landing-section landing-section--alt">
+                <div class="container">
+                    <div class="section-header-block" data-reveal>
+                        <span class="section-kicker">Workflow</span>
+                        <h2 class="section-title">From clinical notes to grounded follow-up</h2>
+                        <p>A straightforward review flow built for clarity, traceability, and calm reading.</p>
+                    </div>
+
+                    <div class="process-grid">
+                        <div class="process-card" data-reveal>
+                            <span class="process-step-num">1</span>
+                            <h3>Upload plain-text report</h3>
+                            <p>Submit a plain-text (<code>.txt</code>) medical summary or discharge note. File format checks run locally before upload.</p>
+                        </div>
+                        <div class="process-card" data-reveal>
+                            <span class="process-step-num">2</span>
+                            <h3>Parallel specialist review</h3>
+                            <p>Follow live progress as each specialist completes its review, and inspect individual findings in full detail.</p>
+                        </div>
+                        <div class="process-card" data-reveal>
+                            <span class="process-step-num">3</span>
+                            <h3>Consolidated summary &amp; chat</h3>
+                            <p>Read the unified medical brief, download the compliance trace log, or ask follow-up questions grounded in the report.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="landing-disclaimer-band">
+                <div class="container">
+                    <div class="banner-note">
+                        <strong>Medical guidance notice:</strong>
+                        <span>MedOrbis is intended for informational review and decision support only. It does not provide medical diagnoses or replace licensed clinical care.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 2: LIVE TRACE / ANALYSIS (#analysis)
+             Preserves required Node harness DOM IDs & classes cleanly.
+             ============================================================== -->
+        <section id="view-analysis" class="view inner-view-pad" data-view="analysis">
+            <div class="container">
+                <div class="view-head">
+                    <div>
+                        <span class="section-kicker">Medical Review Progress</span>
+                        <h1 class="page-title">Live Specialist Review</h1>
+                    </div>
+                    <div class="view-head-actions">
+                        <span id="analysis-file-pill" class="context-chip">No active report</span>
+                        <button type="button" id="analysis-reset-btn" class="btn btn-ghost btn-sm" title="Reset current session (ESC)">Reset</button>
+                    </div>
+                </div>
+
+                <div class="analysis-progress-rail" aria-label="Review Progress">
+                    <div class="rail-steps">
+                        <span class="rail-step is-active" id="rail-step-upload"><span class="rail-step-index">1</span>Report Loaded</span>
+                        <span class="rail-step" id="rail-step-specialists"><span class="rail-step-index">2</span>Specialist Review</span>
+                        <span class="rail-step" id="rail-step-synthesis"><span class="rail-step-index">3</span>Team Synthesis</span>
+                        <span class="rail-step" id="rail-step-ready"><span class="rail-step-index">4</span>Report Ready</span>
+                    </div>
+                    <span class="muted-copy" id="analysis-status-label" style="font-size:0.875rem;">Awaiting report</span>
+                </div>
+
+                <div class="analysis-workspace-grid">
+                    <!-- Left: Structured Specialist Cards & Excerpt -->
+                    <div class="pipeline-panel">
+                        <div class="pipeline-panel-head">
+                            <div>
+                                <div style="font-weight:500;">Specialist Panel</div>
+                                <div class="muted-copy" style="font-size:0.875rem;">Hover any completed specialist card to inspect full clinical notes.</div>
+                            </div>
+                            <div class="zoom-controls">
+                                <button type="button" id="zoom-out" title="Decrease view scale" aria-label="Decrease scale">&minus;</button>
+                                <button type="button" id="zoom-in" title="Increase view scale" aria-label="Increase scale">+</button>
+                            </div>
+                        </div>
+
+                        <div class="canvas-scroll">
+                            <div class="canvas">
+                                <div class="canvas-stage-header">
+                                    <div class="node pulse" id="n-doc" style="flex:1; min-width:220px;">
+                                        <span class="node-kicker">Source Document</span>
+                                        <div class="node-title-row"><span>Medical Report</span></div>
+                                        <span class="node-status-tag">Plain text (.txt)</span>
+                                    </div>
+                                    <div class="agent-box">
+                                        <div id="working-text" class="blinking-text">Specialists are reviewing the report...</div>
+                                    </div>
+                                </div>
+
+                                <div class="specialist-nodes-grid">
+                                    <div class="node agent" id="n-cardio">
+                                        <span class="node-kicker">Specialist</span>
+                                        <div class="node-title-row"><span>Cardiologist</span><div class="loader"></div></div>
+                                        <span class="node-status-tag">Cardiovascular</span>
+                                    </div>
+                                    <div class="node agent" id="n-psych">
+                                        <span class="node-kicker">Specialist</span>
+                                        <div class="node-title-row"><span>Psychologist</span><div class="loader"></div></div>
+                                        <span class="node-status-tag">Behavioral</span>
+                                    </div>
+                                    <div class="node agent" id="n-pulmo">
+                                        <span class="node-kicker">Specialist</span>
+                                        <div class="node-title-row"><span>Pulmonologist</span><div class="loader"></div></div>
+                                        <span class="node-status-tag">Respiratory</span>
+                                    </div>
+                                    <div class="node agent" id="n-neuro">
+                                        <span class="node-kicker">Specialist</span>
+                                        <div class="node-title-row"><span>Neurologist</span><div class="loader"></div></div>
+                                        <span class="node-status-tag">Neurological</span>
+                                    </div>
+                                </div>
+
+                                <div class="synthesis-nodes-row">
+                                    <div class="node" id="n-llm">
+                                        <span class="node-kicker">Consolidation</span>
+                                        <div class="node-title-row"><span>Multidisciplinary Team</span><div class="loader"></div></div>
+                                        <span class="node-status-tag">Synthesis</span>
+                                    </div>
+
+                                    <div class="node" id="n-final">
+                                        <span class="node-kicker">Outcome</span>
+                                        <div class="node-title-row"><span>Consolidated Report</span></div>
+                                        <span class="node-status-tag">Summary</span>
+                                    </div>
+                                </div>
+
+                                <!-- Non-visual SVG hook preserved for phase1/phase2 stream compatibility -->
+                                <svg class="pipeline-svg-hidden" aria-hidden="true">
+                                    <path id="p1-cardio" d="M 0 0 L 10 10" />
+                                    <path id="p1-psych"  d="M 0 0 L 10 10" />
+                                    <path id="p1-pulmo"  d="M 0 0 L 10 10" />
+                                    <path id="p1-neuro"  d="M 0 0 L 10 10" />
+                                    <path id="p2-cardio" d="M 0 0 L 10 10" />
+                                    <path id="p2-psych"  d="M 0 0 L 10 10" />
+                                    <path id="p2-pulmo"  d="M 0 0 L 10 10" />
+                                    <path id="p2-neuro"  d="M 0 0 L 10 10" />
+                                    <circle r="1" class="dot phase1"><animateMotion begin="indefinite" dur="0.1s" repeatCount="1"><mpath href="#p1-cardio"/></animateMotion></circle>
+                                    <circle r="1" class="dot phase1"><animateMotion begin="indefinite" dur="0.1s" repeatCount="1"><mpath href="#p1-psych"/></animateMotion></circle>
+                                    <circle r="1" class="dot phase1"><animateMotion begin="indefinite" dur="0.1s" repeatCount="1"><mpath href="#p1-pulmo"/></animateMotion></circle>
+                                    <circle r="1" class="dot phase1"><animateMotion begin="indefinite" dur="0.1s" repeatCount="1"><mpath href="#p1-neuro"/></animateMotion></circle>
+                                    <circle r="1" class="dot phase2"><animateMotion begin="indefinite" dur="0.1s" repeatCount="1"><mpath href="#p2-cardio"/></animateMotion></circle>
+                                    <circle r="1" class="dot phase2"><animateMotion begin="indefinite" dur="0.1s" repeatCount="1"><mpath href="#p2-psych"/></animateMotion></circle>
+                                    <circle r="1" class="dot phase2"><animateMotion begin="indefinite" dur="0.1s" repeatCount="1"><mpath href="#p2-pulmo"/></animateMotion></circle>
+                                    <circle r="1" class="dot phase2"><animateMotion begin="indefinite" dur="0.1s" repeatCount="1"><mpath href="#p2-neuro"/></animateMotion></circle>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="report-snippet-box">
+                            <span class="section-kicker" style="margin-bottom:0;">Report Excerpt</span>
+                            <div id="analysis-report-snippet" class="report-snippet-lines">Upload a plain-text medical report to preview key lines during review.</div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Synthesis Output & Quick Follow-up -->
+                    <div class="stream-console">
+                        <div id="log-container" class="hidden-slide">
+                            <div class="term-head">
+                                <div class="term-title">Review Output</div>
+                                <button type="button" id="download-log-btn" class="download-btn hidden" title="Download Compliance Trace Log">Download Trace</button>
+                            </div>
+
+                            <div class="stream-status-bar">
+                                <span id="stream-live-caption">Ready for review</span>
+                                <span id="stream-elapsed" class="muted-copy" style="font-size:0.85rem;"></span>
+                            </div>
+
+                            <div class="chat-container" id="chat-container"></div>
+
+                            <div class="analysis-post-actions hidden" id="analysis-post-actions">
+                                <a href="#report" class="btn btn-primary btn-sm">Open Full Report &rarr;</a>
+                                <a href="#chat" class="btn btn-ghost btn-sm">Open Dedicated Chat</a>
+                            </div>
+
+                            <div class="chat-ui" id="chat-ui" style="display:none;">
+                                <input type="text" id="chat-input" placeholder="Ask a follow-up question..." disabled>
+                                <button type="button" id="chat-btn" disabled>Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 3: REPORT (#report)
+             ============================================================== -->
+        <section id="view-report" class="view inner-view-pad" data-view="report">
+            <div class="container">
+                <div class="view-head">
+                    <div>
+                        <span class="section-kicker" id="report-meta-label">Consolidated Summary</span>
+                        <h1 class="page-title" id="report-heading">Medical Review Report</h1>
+                    </div>
+                    <div class="view-head-actions">
+                        <button type="button" id="report-download-btn" class="btn btn-ghost btn-sm" disabled>Download Trace Log</button>
+                        <a href="#chat" class="btn btn-primary btn-sm" id="report-top-chat-link">Follow-up Chat &rarr;</a>
+                    </div>
+                </div>
+
+                <div id="report-empty-state" class="empty-state">
+                    <h3>No active report</h3>
+                    <p class="muted-copy">Upload a report or select a saved session from History to read the consolidated summary and specialist findings.</p>
+                    <div class="hero-cta-row" style="margin-top:8px;">
+                        <a href="#upload" class="btn btn-primary">Upload Report</a>
+                        <a href="#history" class="btn btn-ghost">View History</a>
+                    </div>
+                </div>
+
+                <div id="report-content-wrap" class="report-layout hidden">
+                    <div class="report-main-stack">
+                        <article class="final-doctor-card">
+                            <span class="section-kicker">Final Summary</span>
+                            <div id="report-final-body" class="final-doctor-body"></div>
+                        </article>
+
+                        <div class="consensus-split-grid">
+                            <section class="consensus-box">
+                                <span class="section-kicker">Alignment</span>
+                                <h3>Points of Agreement</h3>
+                                <ul id="report-agreements-list" class="consensus-list"></ul>
+                            </section>
+                            <section class="consensus-box">
+                                <span class="section-kicker">Validation &amp; Uncertainty</span>
+                                <h3>Open Questions &amp; Caveats</h3>
+                                <ul id="report-disagreements-list" class="consensus-list"></ul>
+                            </section>
+                        </div>
+
+                        <section>
+                            <div style="margin-bottom:14px;">
+                                <span class="section-kicker">Individual Findings</span>
+                                <h2 class="section-title" style="font-size:1.65rem;">Specialist Notes</h2>
+                            </div>
+                            <div id="report-specialists-list" class="specialist-accordion-list"></div>
+                        </section>
+                    </div>
+
+                    <aside class="report-sticky-rail">
+                        <div class="surface-card">
+                            <span class="section-kicker">Next Step</span>
+                            <h3 style="margin:0 0 8px; font-size:1.1rem; font-weight:500;">Ask follow-up questions</h3>
+                            <p class="muted-copy" style="margin:0 0 18px;">Continue with the multidisciplinary team using this report and all four specialist reviews as context.</p>
+                            <a href="#chat" id="report-open-chat-btn" class="btn btn-primary" style="width:100%;">Open Follow-up Chat &rarr;</a>
+                            <button type="button" id="report-rail-download-btn" class="btn btn-ghost" style="width:100%; margin-top:8px;">Download Compliance Trace</button>
+                        </div>
+                        <div class="banner-note">
+                            <span>This summary is for informational decision support. Always review medical findings with a qualified physician.</span>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 4: FOLLOW-UP CHAT (#chat)
+             ============================================================== -->
+        <section id="view-chat" class="view inner-view-pad" data-view="chat">
+            <div class="container">
+                <div class="view-head">
+                    <div>
+                        <span class="section-kicker">Grounded Consultation</span>
+                        <h1 class="page-title">Follow-up Chat</h1>
+                    </div>
+                    <div class="view-head-actions">
+                        <button type="button" id="chat-toggle-summary-btn" class="btn btn-ghost btn-sm">Toggle Summary</button>
+                        <a href="#report" class="btn btn-ghost btn-sm">View Full Report</a>
+                    </div>
+                </div>
+
+                <div id="chat-empty-banner" class="banner-note" style="margin-bottom:16px;">
+                    <span>Upload and complete a report analysis first, or open a saved session from History, to ask follow-up questions.</span>
+                </div>
+
+                <div class="chat-page-grid">
+                    <aside class="chat-context-sidebar" id="chat-summary-panel">
+                        <span class="section-kicker">Report Context</span>
+                        <h3 id="chat-sidebar-title" style="margin:0 0 8px; font-size:1.05rem; font-weight:500;">No analysis loaded</h3>
+                        <p id="chat-sidebar-excerpt" class="muted-copy" style="margin:0 0 14px; font-size:0.9rem;">Your consolidated summary appears here for quick reference during chat.</p>
+                        <div id="chat-sidebar-specialists" style="display:flex; flex-direction:column; gap:6px;"></div>
+                    </aside>
+
+                    <div class="chat-workspace">
+                        <div class="chat-workspace-head">
+                            <div class="context-chip">
+                                <span id="chat-context-chip">Active report: None selected</span>
+                            </div>
+                            <span class="muted-copy" id="chat-turn-count" style="font-size:0.85rem;">0 messages</span>
+                        </div>
+
+                        <div id="chat-view-thread" class="chat-thread" aria-live="polite"></div>
+
+                        <form id="chat-view-form" class="chat-composer">
+                            <input type="text" id="chat-view-input" class="input-field" placeholder="Ask about findings, medications, or follow-up questions..." disabled>
+                            <button type="submit" id="chat-view-send-btn" class="btn btn-primary" disabled>Send</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 5: DASHBOARD (#dashboard)
+             ============================================================== -->
+        <section id="view-dashboard" class="view inner-view-pad" data-view="dashboard">
+            <div class="container">
+                <div class="view-head">
+                    <div>
+                        <span class="section-kicker">Workspace</span>
+                        <h1 class="page-title" id="dashboard-greeting">Clinical Workspace</h1>
+                    </div>
+                    <div class="view-head-actions">
+                        <a href="#upload" class="btn btn-primary">New Report Analysis</a>
+                        <a href="#history" class="btn btn-ghost">All History</a>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div>
+                        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+                            <span style="font-weight:500;">Recent Analyses</span>
+                            <span class="muted-copy" style="font-size:0.85rem;">History is stored in this browser only.</span>
+                        </div>
+                        <div id="dashboard-recent-list" class="history-list"></div>
+                    </div>
+
+                    <aside style="display:flex; flex-direction:column; gap:16px;">
+                        <div class="surface-card">
+                            <span class="section-kicker">Specialist Panel</span>
+                            <h3 style="margin:0 0 12px; font-size:1.05rem; font-weight:500;">Included Disciplines</h3>
+                            <div style="display:flex; flex-direction:column; gap:10px; font-size:0.9375rem; color:var(--text-secondary);">
+                                <div>Cardiologist &mdash; Cardiovascular review</div>
+                                <div>Psychologist &mdash; Behavioral context</div>
+                                <div>Pulmonologist &mdash; Respiratory review</div>
+                                <div>Neurologist &mdash; Neurological review</div>
+                            </div>
+                        </div>
+                        <div id="dashboard-auth-notice" class="banner-note">
+                            <span id="dashboard-auth-text">Sign in to run analyses and keep browser history organized under your account.</span>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 6: UPLOAD (#upload)
+             ============================================================== -->
+        <section id="view-upload" class="view inner-view-pad" data-view="upload">
+            <div class="container">
+                <div class="view-head">
+                    <div>
+                        <span class="section-kicker">New Review</span>
+                        <h1 class="page-title">Upload Medical Report</h1>
+                    </div>
+                    <div class="view-head-actions">
+                        <a href="#dashboard" class="btn btn-ghost btn-sm">Back to Dashboard</a>
+                    </div>
+                </div>
+
+                <div id="upload-auth-warning" class="banner-note is-warn hidden" style="margin-bottom:16px;">
+                    <span>Please <a href="#auth" style="font-weight:500; text-decoration:underline;">sign in or register</a> before starting a report analysis.</span>
+                </div>
+
+                <div id="upload-error-banner" class="banner-note is-error hidden" style="margin-bottom:16px;">
+                    <span id="upload-error-text"></span>
+                </div>
+
+                <div class="upload-grid">
+                    <div>
+                        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop a .txt medical report here or press Enter to browse">
+                            <h2>Drop patient report here</h2>
+                            <p>Drag and drop a <strong>.txt</strong> file or click to browse your device</p>
+                            <div class="format-chips-row" aria-label="Supported file formats">
+                                <span class="format-chip is-active">Text (.txt) &middot; Supported</span>
+                                <span class="format-chip is-disabled" aria-disabled="true">PDF &middot; Not supported yet</span>
+                                <span class="format-chip is-disabled" aria-disabled="true">Image &middot; Not supported yet</span>
+                            </div>
+                            <input type="file" id="file-input" style="display: none;" accept=".txt">
+                        </div>
+
+                        <div id="upload-preview-box" class="file-preview-box hidden">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                                <span style="font-weight:500;" id="upload-preview-filename">Preview</span>
+                                <span class="muted-copy" style="font-size:0.85rem;" id="upload-preview-size"></span>
+                            </div>
+                            <pre id="upload-preview-pre" class="file-preview-pre"></pre>
+                        </div>
+                    </div>
+
+                    <aside style="display:flex; flex-direction:column; gap:16px;">
+                        <div class="surface-card">
+                            <span class="section-kicker">Before Uploading</span>
+                            <h3 style="margin:0 0 10px; font-size:1.05rem; font-weight:500;">File &amp; Privacy Guide</h3>
+                            <ul style="margin:0; padding-left:18px; color:var(--text-secondary); font-size:0.92rem; display:flex; flex-direction:column; gap:8px;">
+                                <li>Only UTF-8 plain text (<code>.txt</code>) reports are supported at this time.</li>
+                                <li>Consider removing unnecessary personal identifiers before uploading.</li>
+                                <li>Each submission streams specialist progress live and links to your account.</li>
+                            </ul>
+                        </div>
+                        <div class="banner-note">
+                            <span>MedOrbis is designed for informational decision support and does not replace professional medical advice.</span>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 7: AUTHENTICATION (#auth) — Preserves auth-clinical.jpg
+             ============================================================== -->
+        <section id="view-auth" class="view inner-view-pad" data-view="auth">
+            <div class="container">
+                <div class="auth-split-card">
+                    <div class="auth-visual-col">
+                        <div class="auth-photo-frame">
+                            <img src="assets/images/auth-clinical.jpg" alt="Minimalist medical diagnostic desk">
+                        </div>
+                        <div class="auth-visual-copy">
+                            <h2>Structured clinical review, saved to your session.</h2>
+                            <p>Sign in to analyze medical reports, inspect specialist findings, and revisit previous reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="auth-form-col">
+                        <div>
+                            <span class="section-kicker">Account Access</span>
+                            <h1 class="page-title" style="font-size:1.95rem;">Welcome to MedOrbis</h1>
+                        </div>
+
+                        <div class="auth-tabs" role="tablist">
+                            <button type="button" id="auth-tab-login" class="auth-tab-btn is-active" role="tab" aria-selected="true">Sign in</button>
+                            <button type="button" id="auth-tab-register" class="auth-tab-btn" role="tab" aria-selected="false">Create account</button>
+                        </div>
+
+                        <div id="auth-status-banner" class="banner-note hidden">
+                            <span id="auth-status-text"></span>
+                        </div>
+
+                        <form id="auth-form" class="auth-form" novalidate>
+                            <div>
+                                <label class="form-label" for="auth-email">Email address</label>
+                                <input type="email" id="auth-email" class="input-field" placeholder="name@example.org" autocomplete="email" required>
+                            </div>
+                            <div>
+                                <label class="form-label" for="auth-password">Password</label>
+                                <input type="password" id="auth-password" class="input-field" placeholder="Minimum 8 characters" autocomplete="current-password" required>
+                            </div>
+                            <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="margin-top:4px;">Sign in</button>
+                        </form>
+
+                        <div class="auth-divider"><span>or</span></div>
+
+                        <div id="google-signin-section">
+                            <div id="google-button-container" class="hidden"></div>
+                            <button type="button" id="google-fallback-btn" class="btn btn-ghost" style="width:100%;" disabled>Continue with Google</button>
+                            <p id="google-config-note" class="muted-copy" style="margin:8px 0 0; font-size:0.8125rem; text-align:center;">
+                                Google Sign-In is unavailable until configured for this environment.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 8: HISTORY (#history)
+             ============================================================== -->
+        <section id="view-history" class="view inner-view-pad" data-view="history">
+            <div class="container">
+                <div class="view-head">
+                    <div>
+                        <span class="section-kicker">Saved Sessions</span>
+                        <h1 class="page-title">Report History</h1>
+                    </div>
+                    <div class="view-head-actions">
+                        <a href="#upload" class="btn btn-primary btn-sm">New Analysis</a>
+                    </div>
+                </div>
+
+                <div class="history-toolbar">
+                    <div class="history-search-wrap">
+                        <label class="sr-only" for="history-search-input">Filter saved reports</label>
+                        <input type="search" id="history-search-input" class="input-field" placeholder="Filter by filename or summary...">
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                        <span class="muted-copy" style="font-size:0.85rem;">History is stored in this browser only.</span>
+                        <button type="button" id="history-clear-btn" class="btn btn-ghost btn-sm">Clear Browser History</button>
+                    </div>
+                </div>
+
+                <div id="history-full-list" class="history-list"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span class="footer-brand">MedOrbis &mdash; Medical Report Review &amp; Specialist Synthesis</span>
+            <span>Informational decision support only &middot; Not a substitute for licensed medical advice</span>
+        </div>
+    </footer>
+
+    <script src="history-store.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
