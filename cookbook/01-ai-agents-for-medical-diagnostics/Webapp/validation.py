@@ -1,4 +1,4 @@
-"""Two-layer deterministic Python validation for the OctoChains medical demo.
+﻿"""Two-layer deterministic Python validation for the MedOrbis medical demo.
 
 Layer 1 (Specialist Validation):
     Checks required specialty headings from `prompts.py`, completeness,
@@ -422,7 +422,7 @@ def _is_explicitly_limited_or_none(text: str) -> bool:
 
 
 def _is_placeholder_empty(body: str) -> bool:
-    cleaned = re.sub(r"[\s\-_*.:•]+", "", body or "").lower()
+    cleaned = re.sub(r"[\s\-_*.:â€¢]+", "", body or "").lower()
     return cleaned in ("", "na", "n/a", "tbd", "placeholder")
 
 
@@ -1073,3 +1073,4 @@ def validate_final_consensus(
         checked_fields=tuple(checked_fields),
         quality_label=format_quality_label(warning_count, failure_count),
     )
+

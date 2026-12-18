@@ -1,430 +1,276 @@
-\# MedOrbis
+# MedOrbis
 
-\### AI-Powered Multi-Agent Medical Report Analysis Platform
-
-
+### AI-Powered Multi-Agent Medical Report Analysis Platform
 
 MedOrbis is an AI-powered medical report analysis platform designed to bring multiple specialized AI agents together to analyze medical reports, generate structured insights, and provide a unified assessment through collaborative reasoning.
 
-
-
 Instead of relying on a single AI model, MedOrbis uses a team of specialized agents that examine different aspects of a medical report and contribute to a consolidated analysis.
 
+---
 
-
-\---
-
-
-
-\## Overview
-
-
+## Overview
 
 Medical reports often contain complex information that can be difficult to interpret. MedOrbis aims to make this information easier to understand through a collaborative multi-agent AI workflow.
 
-
-
 The platform coordinates specialized agents, validates their outputs, and combines their findings into a structured final report.
 
+## Key Features
 
+- **Multi-Agent Architecture:** Multiple specialized AI agents work together on a single medical report.
+- **Specialized Analysis:** Dedicated agents for cardiology, neurology, pulmonology, and psychology.
+- **Collaborative Reasoning:** A multidisciplinary team combines individual findings into a unified assessment.
+- **Output Validation:** Validation layers check generated analysis for quality and consistency.
+- **Real-Time Analysis:** Streaming responses provide updates as analysis progresses.
+- **Multiple AI Providers:** Integration with Google Gemini, Groq, and Cloudflare Workers AI.
+- **User Authentication:** Registration and login functionality.
+- **Report History:** Store and access previous analysis sessions.
+- **AI Chat:** Continue conversations about completed medical reports.
+- **Report Download:** Download completed analysis records.
+- **Persistent Storage:** PostgreSQL integration for users, reports, analysis sessions, and chat history.
 
-\## Key Features
-
-
-
-\- \*\*Multi-Agent Architecture:\*\* Multiple specialized AI agents work together on a single medical report.
-
-\- \*\*Specialized Analysis:\*\* Dedicated agents for cardiology, neurology, pulmonology, and psychology.
-
-\- \*\*Collaborative Reasoning:\*\* A multidisciplinary team combines individual findings into a unified assessment.
-
-\- \*\*Output Validation:\*\* Validation layers check the generated analysis for quality and consistency.
-
-\- \*\*Real-Time Analysis:\*\* Streaming responses provide updates as the analysis progresses.
-
-\- \*\*User Authentication:\*\* Secure registration and login functionality.
-
-\- \*\*Report History:\*\* Store and access previous analysis sessions.
-
-\- \*\*AI Chat:\*\* Continue conversations about completed medical reports.
-
-\- \*\*Report Download:\*\* Download completed analysis records.
-
-\- \*\*Persistent Storage:\*\* PostgreSQL database integration for users, reports, analysis sessions, and chat history.
-
-
-
-\## How MedOrbis Works
-
-
+## How MedOrbis Works
 
 ```text
-
-&#x20;         Medical Report
-
-&#x20;                |
-
-&#x20;                v
-
-&#x20;       Report Processing
-
-&#x20;                |
-
-&#x20;                v
-
-&#x20;      Specialized AI Agents
-
-&#x20;                |
-
-&#x20;      +---------+---------+
-
-&#x20;      |         |         |
-
-&#x20;      v         v         v
-
-&#x20; Cardiology  Neurology  Pulmonology
-
-&#x20;      |         |         |
-
-&#x20;      +---------+---------+
-
-&#x20;                |
-
-&#x20;         Psychology Agent
-
-&#x20;                |
-
-&#x20;                v
-
-&#x20;      Multidisciplinary Team
-
-&#x20;                |
-
-&#x20;                v
-
-&#x20;        Output Validation
-
-&#x20;                |
-
-&#x20;                v
-
-&#x20;       Unified Final Report
-
-&#x20;                |
-
-&#x20;                v
-
-&#x20;       Save \& View Results
-
+             Medical Report
+                   |
+                   v
+           Report Processing
+                   |
+                   v
+          Specialized AI Agents
+                   |
+        +----------+----------+
+        |          |          |
+        v          v          v
+    Cardiology  Neurology  Pulmonology
+        |          |          |
+        +----------+----------+
+                   |
+             Psychology Agent
+                   |
+                   v
+        Multidisciplinary Team
+                   |
+                   v
+           Output Validation
+                   |
+                   v
+           Unified Final Report
+                   |
+                   v
+             Save & View Results
 ```
 
-
-
-\## Technology Stack
-
-
+## Technology Stack
 
 | Component | Technology |
-
 |---|---|
-
-| Backend | Python, FastAPI |
-
+| Programming Language | Python |
+| Backend | FastAPI, Uvicorn |
 | Frontend | HTML, CSS, JavaScript |
-
-| Database | PostgreSQL (Neon) |
-
+| AI Providers | Google Gemini, Groq, Cloudflare |
+| Database | PostgreSQL (Neon supported) |
 | ORM | SQLModel, SQLAlchemy |
-
 | Database Migrations | Alembic |
-
 | Authentication | JWT, Argon2 |
+| API Communication | REST API, NDJSON Streaming |
+| Monitoring | OpenTelemetry |
 
-| AI Integration | LLM-based specialized agents |
-
-| API Communication | REST API, NDJSON streaming |
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
 MedOrbis/
-
 │
-
 ├── cookbook/
-
 │   └── 01-ai-agents-for-medical-diagnostics/
-
 │       │
-
 │       ├── Webapp/
-
-│       │   ├── main.py
-
-│       │   ├── agents.py
-
-│       │   ├── auth.py
-
-│       │   ├── config.py
-
-│       │   ├── validation.py
-
-│       │   ├── chat\_context.py
-
 │       │   ├── database/
-
+│       │   │   ├── migrations/
+│       │   │   ├── models/
+│       │   │   └── repositories.py
+│       │   │
+│       │   ├── static/
 │       │   ├── tests/
-
-│       │   └── static/
-
+│       │   ├── agents.py
+│       │   ├── auth.py
+│       │   ├── chat_context.py
+│       │   ├── config.py
+│       │   ├── llm_factory.py
+│       │   ├── main.py
+│       │   ├── prompts.py
+│       │   ├── validation.py
+│       │   └── README.md
 │       │
-
-│       ├── medical\_reports/
-
+│       ├── medical_reports/
 │       ├── requirements.txt
-
-│       └── run\_demo.py
-
+│       └── run_demo.py
 │
-
 ├── src/
-
+├── api/
+├── requirements.txt
 ├── pyproject.toml
-
 └── .gitignore
-
 ```
 
+## Getting Started
 
+### Prerequisites
 
-\## Getting Started
+- Python 3.9 or newer
+- pip
+- Git
+- PostgreSQL database (for persistent storage)
+- API credentials for your selected AI providers
 
-
-
-\### 1. Clone the Repository
-
-
+### 1. Clone the Repository
 
 ```bash
-
 git clone https://github.com/pratikkunjar/MedOrbis.git
 
 cd MedOrbis
-
 ```
 
-
-
-\### 2. Create a Virtual Environment
-
-
+### 2. Create a Virtual Environment
 
 ```bash
-
 python -m venv .venv
-
 ```
 
-
-
-Activate it on Windows:
-
-
+Activate on Windows:
 
 ```powershell
-
-.venv\\Scripts\\Activate.ps1
-
+.venv\Scripts\Activate.ps1
 ```
 
+### 3. Install Dependencies
 
-
-\### 3. Install Dependencies
-
-
+Run this command from the repository root:
 
 ```bash
-
-pip install -r cookbook/01-ai-agents-for-medical-diagnostics/requirements.txt
-
+python -m pip install -r requirements.txt
 ```
 
-
-
-\### 4. Configure Environment Variables
-
-
+### 4. Configure Environment Variables
 
 Navigate to the Webapp directory:
 
-
-
 ```powershell
-
-cd cookbook\\01-ai-agents-for-medical-diagnostics\\Webapp
-
+cd cookbook\01-ai-agents-for-medical-diagnostics\Webapp
 ```
 
-
-
-Create your local environment file using the provided example:
-
-
+Create your local environment file:
 
 ```powershell
-
-Copy-Item ..\\.env.example .env
-
+Copy-Item ..\.env.example .env
 ```
 
+Configure the required credentials and application settings in `.env`.
 
+Important environment variables include:
 
-Configure the required database connection and AI provider credentials in `.env`.
+| Variable | Purpose |
+|---|---|
+| GEMINI_CARDIOLOGIST_API_KEY | Gemini credentials for cardiology |
+| GROQ_PSYCHOLOGIST_API_KEY | Groq credentials for psychology |
+| CLOUDFLARE_API_TOKEN | Cloudflare AI authentication |
+| CLOUDFLARE_ACCOUNT_ID | Cloudflare account configuration |
+| DATABASE_URL | PostgreSQL connection string |
+| JWT_SECRET_KEY | JWT signing secret |
+| GOOGLE_CLIENT_ID | Google OAuth configuration |
+| AGGREGATOR_PROVIDER | Aggregator AI provider |
+| LLM_TIMEOUT_SECONDS | LLM request timeout |
+| LLM_MAX_RETRIES | Maximum retry configuration |
 
+Additional provider-specific settings are available in `.env.example`.
 
+**Security:** Never commit your `.env` file or expose API credentials publicly.
 
-\*\*Important:\*\* Never commit your `.env` file or expose API keys publicly.
+### 5. Run Database Migrations
 
-
-
-\### 5. Run Database Migrations
-
-
+From the Webapp directory, run:
 
 ```bash
-
 alembic upgrade head
-
 ```
 
+Ensure your database connection and Alembic configuration are set up before running migrations.
 
+### 6. Start the Application
 
-\### 6. Start the Application
-
-
+From the Webapp directory:
 
 ```bash
-
 python -m uvicorn main:app --reload
-
 ```
 
-
-
-Open your browser:
-
-
+Open the application in your browser:
 
 ```text
-
 http://127.0.0.1:8000
-
 ```
 
+API documentation:
 
+```text
+http://127.0.0.1:8000/docs
+```
 
-\## Testing
+## Testing
 
+The project includes automated tests for application functionality, database operations, authentication, and AI provider integrations.
 
-
-Run the automated test suite from the Webapp directory:
-
-
+Install the testing dependencies if they are not already installed:
 
 ```bash
-
-pytest -v
-
+python -m pip install pytest pytest-asyncio
 ```
 
+Run tests from the Webapp directory:
 
+```bash
+python -m pytest -v
+```
 
-\## Database
-
-
+## Database
 
 MedOrbis uses PostgreSQL for persistent application data.
 
+The database supports storage of:
 
-
-The database stores:
-
-
-
-\- User accounts
-
-\- Medical reports
-
-\- Analysis sessions
-
-\- Specialist reports
-
-\- Validation results
-
-\- Chat messages
-
-
+- User accounts
+- Medical reports
+- Analysis sessions
+- Specialist reports
+- Validation results
+- Chat messages
 
 Database schema changes are managed through Alembic migrations.
 
+## Security
 
+- Password hashing using Argon2.
+- JWT-based authentication.
+- Environment-based configuration for sensitive credentials.
+- Server-side handling of AI provider credentials.
+- User-specific persistent application records.
 
-\## Security
+## Medical Disclaimer
 
-
-
-\- Password hashing with Argon2.
-
-\- JWT-based authentication.
-
-\- Environment-based configuration for sensitive credentials.
-
-\- Server-side handling of AI provider credentials.
-
-\- Persistent user-specific application records.
-
-
-
-\## Medical Disclaimer
-
-
-
-MedOrbis is an AI-assisted analysis and educational platform. Its outputs are generated by artificial intelligence and may contain errors or omissions.
-
-
+MedOrbis is an AI-assisted medical report analysis and educational platform. Its outputs are generated by artificial intelligence and may contain errors or omissions.
 
 It is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional for medical decisions.
 
-
-
-\## Project Status
-
-
+## Project Status
 
 MedOrbis is under active development. Features and capabilities may evolve as the platform improves.
 
+## Author
 
+**Prateek Kunjar**
 
-\## Author
+GitHub: [@pratikkunjar](https://github.com/pratikkunjar)
 
+---
 
-
-\*\*Prateek Kunjar\*\*
-
-
-
-GitHub: \[@pratikkunjar](https://github.com/pratikkunjar)
-
-
-
-\---
-
-
-
-\*MedOrbis — Bringing specialized AI agents together for collaborative medical report analysis.\*
-
+*MedOrbis — Bringing specialized AI agents together for collaborative medical report analysis.*

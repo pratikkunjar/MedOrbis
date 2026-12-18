@@ -1,4 +1,4 @@
-"""Centralized configuration loader for the OctoChains medical multi-agent system.
+﻿"""Centralized configuration loader for the MedOrbis medical multi-agent system.
 
 Loads environment variables from `.env` files without overwriting existing OS
 environment variables, constructs independent per-agent provider configs, and
@@ -16,7 +16,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from urllib.parse import unquote, urlsplit
 from dotenv import load_dotenv
 
-logger = logging.getLogger("octochains.config")
+logger = logging.getLogger("medorbis.config")
 
 SUPPORTED_PROVIDERS = ("gemini", "groq", "cloudflare")
 
@@ -528,3 +528,4 @@ def sanitize_error_message(message: str, secrets: Optional[Set[str]] = None) -> 
         if secret and secret in sanitized:
             sanitized = sanitized.replace(secret, "[REDACTED]")
     return sanitized
+

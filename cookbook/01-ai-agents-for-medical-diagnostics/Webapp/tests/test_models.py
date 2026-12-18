@@ -1,4 +1,4 @@
-"""Offline SQLModel and SQLAlchemy metadata tests for OctoChains database models."""
+﻿"""Offline SQLModel and SQLAlchemy metadata tests for MedOrbis database models."""
 
 from __future__ import annotations
 
@@ -271,3 +271,4 @@ def test_session_failures_validation_json_and_relationships_in_memory():
     assert layer2_val in session.validation_results
     assert session in user.analysis_sessions
     assert report in user.medical_reports
+

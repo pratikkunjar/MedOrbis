@@ -1,40 +1,41 @@
+
 [build-system]
 requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "octochains"
-version = "0.7.0"
-description = "An orchestration framework for reliable multi-agent decision-making, parallel isolated reasoning, and consensus aggregation."
+name = "medorbis"
+version = "1.0.0"
+description = "MedOrbis - A multi-agent medical report analysis and clinical decision-support platform."
 readme = "README.md"
 license = "BUSL-1.1"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
+
 authors = [
-    { name="Ahmad", email="ahmad.vh7@gmail.com" }
+    { name = "pratikkunjar" }
 ]
+
 keywords = [
-    "multi-agent",
-    "parallel-reasoning",
-    "llm-orchestration",
-    "ai-agents",
-    "consensus",
-    "fault-tolerance",
-    "pydantic",
-    "model-agnostic",
-    "isolated-execution"
+    "medorbis",
+    "medical-ai",
+    "multi-agent-system",
+    "medical-report-analysis",
+    "clinical-decision-support",
+    "artificial-intelligence",
+    "generative-ai",
+    "healthcare-ai",
+    "fastapi",
+    "llm"
 ]
+
 classifiers = [
     "Development Status :: 4 - Beta",
-    "Intended Audience :: Developers",
+    "Intended Audience :: Healthcare Industry",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
-    "Topic :: Software Development :: Libraries :: Python Modules",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Operating System :: OS Independent",
-    "Typing :: Typed",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent"
 ]
 
 dependencies = [
@@ -51,8 +52,9 @@ dev = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/ahmadvh/octochains"
-"Bug Tracker" = "https://github.com/ahmadvh/octochains/issues"
+Homepage = "https://github.com/pratikkunjar/MedOrbis"
+"Bug Tracker" = "https://github.com/pratikkunjar/MedOrbis/issues"
+"Source Code" = "https://github.com/pratikkunjar/MedOrbis"
 
 [tool.setuptools.packages.find]
 where = ["src"]

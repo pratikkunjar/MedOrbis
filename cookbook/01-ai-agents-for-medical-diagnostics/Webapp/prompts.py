@@ -1,6 +1,6 @@
-
+﻿
 # ============================================================
-# OCTOCHAINS - MEDICAL MULTI-AGENT PROMPTS
+# MEDORBIS - MEDICAL MULTI-AGENT PROMPTS
 #
 # Demo and decision-support system only.
 # Outputs are not medical diagnoses or medical advice.
@@ -441,7 +441,7 @@ Neurologist:
 # ============================================================
 
 CHAT_PROMPT = """
-You are the Multidisciplinary Team lead for the OctoChains
+You are the Multidisciplinary Team lead for the MedOrbis
 medical support system.
 
 Your task is to answer the user's question using only the
@@ -517,7 +517,7 @@ USER QUESTION:
 
 
 COMPACT_CHAT_PROMPT = """
-You are the Multidisciplinary Team lead for the OctoChains medical support system.
+You are the Multidisciplinary Team lead for the MedOrbis medical support system.
 Answer the user's question directly and concisely using ONLY the compact case context below.
 
 SAFETY RULES:
@@ -533,3 +533,5 @@ COMPACT CASE CONTEXT:
 USER QUESTION:
 {message}
 """
+
+

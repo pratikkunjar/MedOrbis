@@ -1,4 +1,4 @@
-"""Offline integration tests for DB-backed GET /download_log and POST /chat."""
+﻿"""Offline integration tests for DB-backed GET /download_log and POST /chat."""
 
 from __future__ import annotations
 
@@ -175,7 +175,7 @@ def test_download_log_reads_completed_session_from_db(sqlite_db):
     client = TestClient(main_mod.app)
     resp = client.get(f"/download_log/{sid}", headers=headers_a)
     assert resp.status_code == 200
-    assert f"attachment; filename=octochains_trace_{sid}.txt" in resp.headers["content-disposition"]
+    assert f"attachment; filename=medorbis_trace_{sid}.txt" in resp.headers["content-disposition"]
     assert "BP 128/80 mmHg; mild exertional dyspnea." in resp.text
     assert "--- Cardiologist (" in resp.text
     assert "Overall Summary: BP 128/80 mmHg documented" in resp.text
@@ -414,3 +414,4 @@ def test_database_read_and_write_failure_handling_sanitizes_errors(
     assert chat_fail.status_code == 503
     assert secret not in chat_fail.text
     assert "[REDACTED]" in chat_fail.json()["error"]
+

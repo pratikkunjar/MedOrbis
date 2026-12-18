@@ -1,4 +1,4 @@
-"""Comprehensive unit and integration tests for OctoChains multi-provider Webapp."""
+﻿"""Comprehensive unit and integration tests for MedOrbis multi-provider Webapp."""
 
 from __future__ import annotations
 
@@ -2165,3 +2165,4 @@ def test_chat_fallback_handles_manually_seeded_session_and_error_contracts(monke
     seeded_ctx = _get_db_context(manual_sid)
     assert seeded_ctx is not None
     assert isinstance(build_compact_chat_context_from_session(seeded_ctx), str)
+

@@ -1,4 +1,4 @@
-"""SQLModel table models for OctoChains Webapp."""
+﻿"""SQLModel table models for MedOrbis Webapp."""
 
 from database.models.analysis_session import AnalysisSession
 from database.models.chat_message import ChatMessage
@@ -15,3 +15,4 @@ __all__ = [
     "User",
     "ValidationResult",
 ]
+

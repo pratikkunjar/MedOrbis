@@ -1,4 +1,4 @@
-"""Database repository functions for persisting and querying OctoChains sessions."""
+﻿"""Database repository functions for persisting and querying MedOrbis sessions."""
 
 from __future__ import annotations
 
@@ -838,3 +838,4 @@ def list_chat_messages(
         stmt = stmt.where(ChatMessage.user_id == owner_uuid)
 
     return list(session.exec(stmt).all())
+

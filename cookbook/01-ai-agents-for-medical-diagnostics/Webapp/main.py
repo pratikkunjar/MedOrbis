@@ -1,4 +1,4 @@
-"""FastAPI backend for the OctoChains medical multi-agent diagnostic demo."""
+﻿"""FastAPI backend for the MedOrbis medical multi-agent diagnostic platform."""
 
 from __future__ import annotations
 
@@ -73,12 +73,12 @@ from validation import (
 load_environment()
 
 logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger("octochains.webapp")
+logger = logging.getLogger("medorbis.webapp")
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 
-app = FastAPI(title="OctoChains Medical Multi-Agent System")
+app = FastAPI(title="MedOrbis - Medical Multi-Agent System")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
@@ -976,7 +976,7 @@ async def download_log(
 
     log_content = (
         "=================================================\n"
-        " OCTOCHAINS AI - EU AI ACT COMPLIANCE TRACE LOG \n"
+        " MEDORBIS AI - EU AI ACT COMPLIANCE TRACE LOG \n"
         "=================================================\n"
         f"Session ID: {session_id}\n"
         f"Timestamp: {timestamp}\n"
@@ -1002,7 +1002,7 @@ async def download_log(
     )
 
     headers = {
-        "Content-Disposition": f"attachment; filename=octochains_trace_{session_id}.txt"
+        "Content-Disposition": f"attachment; filename=medorbis_trace_{session_id}.txt"
     }
 
     return PlainTextResponse(content=log_content, headers=headers)
@@ -1078,3 +1078,5 @@ async def chat_with_team(
             )
 
     return {"reply": reply}
+
+

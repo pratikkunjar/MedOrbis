@@ -1,7 +1,6 @@
-"""Specialist medical agents and MultidisciplinaryTeam aggregator.
+﻿"""Specialist medical agents and MultidisciplinaryTeam aggregator.
 
-Preserves OctoChains `Agent` and `Aggregator` inheritance and isolation
-contracts while allowing each agent to execute asynchronously or synchronously
+Uses the original OctoChains `Agent` and `Aggregator` contracts within the MedOrbis application while allowing each agent to execute asynchronously or synchronously
 against its own independently configured LLM client.
 """
 
@@ -258,3 +257,5 @@ class MultidisciplinaryTeam(Aggregator):
                 agent_name=self.role,
             )
         return cleaned
+
+

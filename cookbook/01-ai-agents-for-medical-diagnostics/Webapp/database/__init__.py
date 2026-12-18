@@ -1,4 +1,4 @@
-"""Database engine and session management package for OctoChains Webapp."""
+﻿"""Database engine and session management package for MedOrbis Webapp."""
 
 from database.connection import (
     create_db_engine,
@@ -16,3 +16,4 @@ __all__ = [
     "normalize_neon_database_url",
     "session_scope",
 ]
+

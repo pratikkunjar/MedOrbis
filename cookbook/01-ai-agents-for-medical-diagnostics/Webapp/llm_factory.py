@@ -1,4 +1,4 @@
-"""Centralized LLM factory for multi-provider execution.
+﻿"""Centralized LLM factory for multi-provider execution.
 
 Supports Google Gemini (`google-genai`), Groq (OpenAI-compatible endpoint via
 `openai`), and Cloudflare Workers AI (OpenAI-compatible endpoint via `httpx`)
@@ -397,7 +397,7 @@ class BaseLLMClient(ABC):
         raise last_error
 
     def generate(self, prompt: str) -> str:
-        """Synchronous convenience wrapper compatible with OctoChains `llm_callable`."""
+        """Synchronous convenience wrapper compatible with the OctoChains framework `llm_callable` contract."""
         try:
             asyncio.get_running_loop()
         except RuntimeError:
@@ -1043,3 +1043,4 @@ class LLMFactory:
     @classmethod
     def create_all(cls, configs: Dict[str, AgentLLMConfig]) -> Dict[str, BaseLLMClient]:
         return {agent_name: cls.create(cfg) for agent_name, cfg in configs.items()}
+
