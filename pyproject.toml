@@ -62,3 +62,6 @@ where = ["src"]
 [tool.setuptools.package-data]
 octochains = ["*.py"]
 "octochains.agents.skills" = ["**/*.md"]
+
+[tool.vercel]
+entrypoint = "api.index:app"
